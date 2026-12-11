@@ -17,7 +17,16 @@ Then open `http://localhost:4173/`. There is no build step; all assets and links
 - `assets/site.css` — one shared design system for every page
 - `assets/site.js` — shared progressive enhancements: navigation, scroll state, reveals, pointer light, and the hero demo
 - `assets/fonts/` — self-hosted Plus Jakarta Sans, licensed under the SIL Open Font License (`OFL.txt`)
-- `assets/*.jpg` — bespoke editorial imagery used in the hero, case cards, and case-study pages
+- `assets/*.jpg` — optimized JPEG fallbacks and social-preview images
+- `assets/*.webp` — responsive high-resolution image variants; CSS backgrounds select DPR-aware sizes, while case cards use width-based `srcset` candidates
+
+## Search and answer-engine discovery
+
+- The canonical production base is `https://swaidathimannil.github.io/alomato/` (the current GitHub Pages URL). Update canonicals, social URLs, `sitemap.xml`, `robots.txt`, and `llms.txt` together if the published domain changes.
+- Every indexable page has a unique title, description, canonical URL, Open Graph/Twitter preview, and Schema.org JSON-LD.
+- `sitemap.xml` lists the five public pages; `robots.txt` references it. On the current GitHub Pages project URL, that file is served under `/alomato/`; submit the sitemap directly in search consoles because the repository cannot control the host-root `/robots.txt`. A custom domain would allow host-root crawl directives.
+- `llms.txt` gives answer engines a concise, factual description of the studio, services, case studies, FAQ, caveats, and contact routes.
+- The homepage FAQ is visible in the page and mirrored as `FAQPage` structured data. Case studies include article and breadcrumb structured data.
 
 ## Notes
 

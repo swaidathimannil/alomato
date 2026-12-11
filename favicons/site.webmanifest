@@ -1,11 +1,13 @@
 {
+  "id": "../",
   "name": "Alomato — AI Automation Studio",
   "short_name": "Alomato",
-  "description": "AI automation systems for real businesses — lead capture, follow-up, and workflows on autopilot.",
-  "start_url": "index.html",
+  "description": "AI-powered lead capture, WhatsApp follow-up, and workflow automation for service businesses.",
+  "start_url": "../",
+  "scope": "../",
   "display": "standalone",
-  "background_color": "#FBF3EE",
-  "theme_color": "#C02028",
+  "background_color": "#080706",
+  "theme_color": "#080706",
   "icons": [
     {
       "src": "android-chrome-192x192.png",

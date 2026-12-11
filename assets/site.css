@@ -32,10 +32,48 @@
   --radius:24px;
   --radius-sm:14px;
   --max:1240px;
+  --asset-hero:url("hero-texture.jpg");
+  --asset-hero-home:url("hero-texture.jpg");
+  --asset-hero-case:url("hero-texture.jpg");
+  --asset-interior:url("case-interior.jpg");
+  --asset-estate:url("case-estate.jpg");
+  --asset-dental:url("case-dental.jpg");
+  --asset-interior-hero:url("case-interior.jpg");
+  --asset-estate-hero:url("case-estate.jpg");
+  --asset-dental-hero:url("case-dental.jpg");
   --ease:cubic-bezier(.22,1,.36,1);
   --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Georgia,serif;
   color-scheme:dark;
 }
+
+/* Choose sharp WebP variants by device density; keep the JPEGs as older-browser fallbacks. */
+@supports (background-image:image-set(url("image.webp") type("image/webp") 1x,url("image.webp") type("image/webp") 2x)){
+  :root{
+    --asset-hero:image-set(url("hero-texture-2560.webp") type("image/webp") 1x,url("hero-texture-4096.webp") type("image/webp") 2x);
+    --asset-hero-home:image-set(url("hero-texture-2560.webp") type("image/webp") 1x,url("hero-texture-4096.webp") type("image/webp") 2x,url("hero-texture-7096.webp") type("image/webp") 3x);
+    --asset-hero-case:image-set(url("hero-texture-2048.webp") type("image/webp") 1x,url("hero-texture-2560.webp") type("image/webp") 2x);
+    --asset-interior:image-set(url("case-interior-640.webp") type("image/webp") 1x,url("case-interior-1280.webp") type("image/webp") 2x);
+    --asset-estate:image-set(url("case-estate-640.webp") type("image/webp") 1x,url("case-estate-1280.webp") type("image/webp") 2x);
+    --asset-dental:image-set(url("case-dental-640.webp") type("image/webp") 1x,url("case-dental-1280.webp") type("image/webp") 2x);
+    --asset-interior-hero:image-set(url("case-interior-1280.webp") type("image/webp") 1x,url("case-interior-2560.webp") type("image/webp") 2x,url("case-interior-4096.webp") type("image/webp") 3x);
+    --asset-estate-hero:image-set(url("case-estate-1280.webp") type("image/webp") 1x,url("case-estate-2560.webp") type("image/webp") 2x,url("case-estate-4096.webp") type("image/webp") 3x);
+    --asset-dental-hero:image-set(url("case-dental-1280.webp") type("image/webp") 1x,url("case-dental-2560.webp") type("image/webp") 2x,url("case-dental-4096.webp") type("image/webp") 3x);
+  }
+}
+@media(max-width:700px){
+  @supports (background-image:image-set(url("image.webp") type("image/webp") 1x,url("image.webp") type("image/webp") 2x)){
+    :root{
+      --asset-hero:image-set(url("hero-texture-2048.webp") type("image/webp") 1x,url("hero-texture-4096.webp") type("image/webp") 2x);
+      --asset-hero-home:image-set(url("hero-texture-2048.webp") type("image/webp") 1x,url("hero-texture-4096.webp") type("image/webp") 2x);
+      --asset-hero-case:image-set(url("hero-texture-2048.webp") type("image/webp") 1x,url("hero-texture-4096.webp") type("image/webp") 2x);
+      --asset-interior-hero:image-set(url("case-interior-640.webp") type("image/webp") 1x,url("case-interior-1280.webp") type("image/webp") 2x);
+      --asset-estate-hero:image-set(url("case-estate-640.webp") type("image/webp") 1x,url("case-estate-1280.webp") type("image/webp") 2x);
+      --asset-dental-hero:image-set(url("case-dental-640.webp") type("image/webp") 1x,url("case-dental-1280.webp") type("image/webp") 2x);
+    }
+  }
+}
+body:not([data-case]){--asset-hero:var(--asset-hero-home)}
+body[data-case="case-index"]{--asset-hero:var(--asset-hero-case)}
 
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:110px;background:var(--bg)}
@@ -49,7 +87,6 @@ body{
   line-height:1.6;
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
-  overflow-x:hidden;
   isolation:isolate;
 }
 body::before{
@@ -177,7 +214,7 @@ main:focus{outline:none}
 
 /* ---------------- Hero ---------------- */
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:170px 0 86px;overflow:hidden}
-.hero-art{position:absolute;inset:0 0 0 34%;z-index:-1;background:url("hero-texture.jpg") center right/cover no-repeat;opacity:.62;mask-image:linear-gradient(90deg,transparent 0%,#000 38%,#000 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 38%,#000 100%)}
+.hero-art{position:absolute;inset:0 0 0 34%;z-index:-1;background:var(--asset-hero-home) center right/cover no-repeat;opacity:.62;mask-image:linear-gradient(90deg,transparent 0%,#000 38%,#000 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 38%,#000 100%)}
 .hero-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,7,6,.25),transparent 35%,rgba(8,7,6,.7) 100%)}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:220px;background:linear-gradient(180deg,transparent,var(--bg));pointer-events:none}
 .hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(400px,.92fr);gap:clamp(40px,6vw,92px);align-items:center}
@@ -316,7 +353,7 @@ main:focus{outline:none}
 
 /* ---------------- Featured statement ---------------- */
 .feature-band{position:relative;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#0a0707}
-.feature-band::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,7,6,.98) 0%,rgba(8,7,6,.92) 38%,rgba(8,7,6,.38) 100%),url("hero-texture.jpg") center/cover no-repeat;opacity:.85}
+.feature-band::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,7,6,.98) 0%,rgba(8,7,6,.92) 38%,rgba(8,7,6,.38) 100%),var(--asset-hero) center/cover no-repeat;opacity:.85}
 .feature-band::after{content:"";position:absolute;inset:0;background:radial-gradient(700px 300px at 85% 50%,rgba(230,59,49,.16),transparent 70%)}
 .feature-inner{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,.4fr);gap:60px;align-items:end;padding:100px 0}
 .feature-inner blockquote{max-width:900px;font-size:clamp(2.2rem,4.8vw,4.7rem);line-height:1.04;letter-spacing:-.06em;font-weight:800}
@@ -332,6 +369,7 @@ main:focus{outline:none}
 .case-card{display:flex;flex-direction:column;gap:0;overflow:hidden;text-decoration:none;color:inherit;transition:transform .4s var(--ease),border-color .4s var(--ease),box-shadow .4s var(--ease)}
 .case-card:hover{transform:translateY(-8px);border-color:var(--line-accent);box-shadow:0 35px 70px -35px rgba(0,0,0,.95)}
 .case-media{position:relative;height:250px;overflow:hidden;background:var(--surface-2)}
+.case-media picture{display:block;width:100%;height:100%}
 .case-media img{width:100%;height:100%;object-fit:cover;filter:saturate(.78) contrast(1.05) brightness(.78);transition:transform .7s var(--ease),filter .7s var(--ease)}
 .case-card:hover .case-media img{transform:scale(1.07);filter:saturate(1) contrast(1.05) brightness(.9)}
 .case-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(8,7,6,.88) 100%)}
@@ -365,6 +403,16 @@ main:focus{outline:none}
 .process-item h3{font-size:1.42rem;letter-spacing:-.04em}
 .process-item p{margin-top:10px;color:var(--muted);font-size:.92rem;line-height:1.75;max-width:680px}
 
+/* ---------------- Search / answer-engine FAQ ---------------- */
+.faq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.faq-card{position:relative;overflow:hidden;padding:clamp(24px,3vw,34px);transition:transform .35s var(--ease),border-color .35s var(--ease)}
+.faq-card::before{content:"";position:absolute;top:0;left:0;right:100%;height:2px;background:linear-gradient(90deg,var(--accent),var(--gold));transition:right .45s var(--ease)}
+.faq-card:hover{transform:translateY(-3px);border-color:var(--line-strong)}
+.faq-card:hover::before{right:0}
+.faq-kicker{color:var(--gold-soft);font-size:.64rem;font-weight:800;letter-spacing:.17em;text-transform:uppercase}
+.faq-card h3{margin-top:18px;font-size:1.16rem;line-height:1.35;letter-spacing:-.035em}
+.faq-card p{margin-top:12px;color:var(--muted);font-size:.87rem;line-height:1.75}
+
 /* ---------------- Now ---------------- */
 .now-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .now-card{padding:30px;min-height:260px;display:flex;flex-direction:column}
@@ -378,7 +426,7 @@ main:focus{outline:none}
 /* ---------------- Contact / footer ---------------- */
 .contact-section{padding-bottom:110px}
 .contact-panel{position:relative;overflow:hidden;border:1px solid var(--line-strong);border-radius:34px;background:linear-gradient(135deg,#21100d,#0b0807 70%);box-shadow:var(--shadow)}
-.contact-panel::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,7,6,.96) 0%,rgba(8,7,6,.86) 46%,rgba(8,7,6,.28) 100%),url("hero-texture.jpg") center right/cover no-repeat;opacity:.9}
+.contact-panel::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,7,6,.96) 0%,rgba(8,7,6,.86) 46%,rgba(8,7,6,.28) 100%),var(--asset-hero) center right/cover no-repeat;opacity:.9}
 .contact-panel::after{content:"";position:absolute;inset:0;background:radial-gradient(700px 360px at 88% 18%,rgba(230,59,49,.2),transparent 72%);pointer-events:none}
 .contact-inner{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(320px,.65fr);gap:70px;padding:clamp(40px,6vw,80px)}
 .contact-title{margin-top:26px;font-size:clamp(2.8rem,6vw,5.6rem);line-height:.94;letter-spacing:-.07em;max-width:11ch}
@@ -395,7 +443,7 @@ main:focus{outline:none}
 .flink span:last-child{min-width:0;font-size:.86rem;font-weight:800}
 .flink small{display:block;margin-top:3px;color:var(--muted);font-size:.72rem;font-weight:500;overflow-wrap:anywhere}
 .follow-card{position:relative;overflow:hidden;background:linear-gradient(135deg,#21100d,#0b0807 75%);color:#fff;border:1px solid var(--line-strong);border-radius:var(--radius);padding:clamp(34px,5vw,60px);box-shadow:var(--shadow)}
-.follow-card::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,7,6,.92),rgba(8,7,6,.35)),url("hero-texture.jpg") center right/cover no-repeat;opacity:.7;pointer-events:none}
+.follow-card::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,7,6,.92),rgba(8,7,6,.35)),var(--asset-hero) center right/cover no-repeat;opacity:.7;pointer-events:none}
 .follow-card > *{position:relative;z-index:1}
 .follow-card .sec-label{color:var(--gold-soft)}
 .follow-card h2{max-width:18ch;color:#fff;font-size:clamp(2.2rem,4.5vw,4rem);line-height:1.02}
@@ -428,10 +476,11 @@ footer em{font-family:var(--serif);color:var(--muted)}
 a.cs-crumb:hover{color:var(--gold-soft)}
 .cs-top .btn{min-height:42px;padding:9px 18px;font-size:.78rem;white-space:nowrap}
 .cs-hero{position:relative;isolation:isolate;overflow:hidden;width:min(var(--max),calc(100% - 48px));margin:0 auto;padding:110px 0 58px}
-.cs-hero::before{content:"";position:absolute;top:30px;right:-6%;width:58%;height:calc(100% - 20px);z-index:-2;border-radius:30px;background:url("hero-texture.jpg") center/cover no-repeat;opacity:.45;mask-image:linear-gradient(90deg,transparent,#000 38%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 38%)}
-body[data-case="interior"] .cs-hero::before{background-image:url("case-interior.jpg");background-position:center 42%;opacity:.4}
-body[data-case="real-estate"] .cs-hero::before{background-image:url("case-estate.jpg");background-position:center 45%;opacity:.38}
-body[data-case="dental"] .cs-hero::before{background-image:url("case-dental.jpg");background-position:center 45%;opacity:.34}
+.cs-hero::before{content:"";position:absolute;top:30px;right:-6%;width:58%;height:calc(100% - 20px);z-index:-2;border-radius:30px;background-position:center;background-size:cover;background-repeat:no-repeat;opacity:.45;mask-image:linear-gradient(90deg,transparent,#000 38%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 38%)}
+body[data-case="case-index"] .cs-hero::before{background-image:var(--asset-hero-case)}
+body[data-case="interior"] .cs-hero::before{background-image:var(--asset-interior-hero);background-position:center 42%;opacity:.4}
+body[data-case="real-estate"] .cs-hero::before{background-image:var(--asset-estate-hero);background-position:center 45%;opacity:.38}
+body[data-case="dental"] .cs-hero::before{background-image:var(--asset-dental-hero);background-position:center 45%;opacity:.34}
 .cs-hero::after{content:"";position:absolute;inset:40px 0 0 40%;z-index:-1;background:linear-gradient(90deg,var(--bg),transparent 55%);pointer-events:none}
 .cs-hero .pill{margin-bottom:28px}
 .cs-hero h1{max-width:20ch;font-size:clamp(3rem,5.7vw,5.3rem);line-height:.99;letter-spacing:-.055em;word-spacing:.055em}
@@ -523,9 +572,9 @@ body[data-case="dental"] .cs-hero::before{background-image:url("case-dental.jpg"
 .cs-casecard{display:flex;flex-direction:column;gap:12px;padding:24px;text-decoration:none;color:inherit;transition:transform .35s var(--ease),border-color .35s var(--ease)}
 .cs-casecard:hover{transform:translateY(-7px);border-color:var(--line-accent)}
 .cs-casecard::before{content:"";display:block;height:210px;margin:-8px -8px 12px;border-radius:16px;background-size:cover;background-position:center;filter:saturate(.75) brightness(.78)}
-.cs-cases .cs-casecard:nth-child(1)::before{background-image:url("case-interior.jpg");background-position:center 42%}
-.cs-cases .cs-casecard:nth-child(2)::before{background-image:url("case-estate.jpg");background-position:center 45%}
-.cs-cases .cs-casecard:nth-child(3)::before{background-image:url("case-dental.jpg");background-position:center 45%}
+.cs-cases .cs-casecard:nth-child(1)::before{background-image:var(--asset-interior);background-position:center 42%}
+.cs-cases .cs-casecard:nth-child(2)::before{background-image:var(--asset-estate);background-position:center 45%}
+.cs-cases .cs-casecard:nth-child(3)::before{background-image:var(--asset-dental);background-position:center 45%}
 .cs-casecard .case-tag{color:var(--gold-soft)}
 .cs-casecard h3{font-size:1.25rem;line-height:1.3}
 .cs-casecard p{color:var(--muted);font-size:.88rem;line-height:1.65}
@@ -539,9 +588,9 @@ body[data-case="dental"] .cs-hero::before{background-image:url("case-dental.jpg"
 .related-card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,7,6,.1),rgba(8,7,6,.86))}
 .related-card:hover{transform:translateY(-5px);border-color:var(--line-accent)}
 .related-card:hover::before{transform:scale(1.06);filter:saturate(1) brightness(.68)}
-.related-interior::before{background-image:url("case-interior.jpg");background-position:center 42%}
-.related-estate::before{background-image:url("case-estate.jpg");background-position:center 45%}
-.related-dental::before{background-image:url("case-dental.jpg");background-position:center 45%}
+.related-interior::before{background-image:var(--asset-interior);background-position:center 42%}
+.related-estate::before{background-image:var(--asset-estate);background-position:center 45%}
+.related-dental::before{background-image:var(--asset-dental);background-position:center 45%}
 .related-card span{color:var(--gold-soft);font-size:.66rem;font-weight:800;letter-spacing:.17em;text-transform:uppercase}
 .related-card b{display:block;margin-top:10px;max-width:18ch;font-size:1.35rem;line-height:1.25;letter-spacing:-.04em}
 .related-card i{display:inline-block;margin-top:16px;color:var(--ivory);font-size:.8rem;font-style:normal;font-weight:800}
@@ -560,6 +609,10 @@ body[data-case="dental"] .cs-hero::before{background-image:url("case-dental.jpg"
   .console-clock{gap:7px}
   .console-clock b{font-size:1.45rem;white-space:nowrap}
   .console-clock span{font-size:.6rem;white-space:nowrap}
+  .cs-flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:10px;overflow:visible;padding:6px 0 14px}
+  .cs-node{flex:none;width:100%;min-width:0}
+  .cs-node::after{display:none}
+  .cs-node .n-sub{overflow-wrap:anywhere}
 }
 @media(max-width:960px){
   .site-header{padding-top:12px}
@@ -580,15 +633,16 @@ body[data-case="dental"] .cs-hero::before{background-image:url("case-dental.jpg"
   html:not(.js) .nav-menu{flex-wrap:wrap;justify-content:flex-end}
   .hero{min-height:auto;padding:150px 0 80px}
   .hero-art{inset:0 0 0 20%;opacity:.4;mask-image:linear-gradient(90deg,transparent,#000 65%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 65%)}
-  .hero-grid{grid-template-columns:1fr;gap:64px}
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:64px}
+  .hero-copy,.console-wrap{min-width:0;width:100%;max-width:100%}
   .hero h1{max-width:12ch}
   .hero-metrics{margin-top:52px}
   .console-wrap{max-width:620px}
   .console{transform:none}
   .section{padding:96px 0}
-  .section-heading{grid-template-columns:1fr;gap:22px;align-items:start;margin-bottom:44px}
+  .section-heading{grid-template-columns:minmax(0,1fr);gap:22px;align-items:start;margin-bottom:44px}
   .section-heading h2{max-width:16ch}
-  .about-layout,.process-layout,.contact-inner,.footer-top,.feature-inner{grid-template-columns:1fr}
+  .about-layout,.process-layout,.contact-inner,.footer-top,.feature-inner{grid-template-columns:minmax(0,1fr)}
   .process-intro{position:static}
   .process-intro h2{max-width:15ch}
   .feature-inner{padding:76px 0;gap:36px}
@@ -604,7 +658,7 @@ body[data-case="dental"] .cs-hero::before{background-image:url("case-dental.jpg"
   .service-card:last-child,.case-card:last-child,.now-card:last-child{grid-column:1 / -1}
   .case-card:last-child .case-media{height:300px}
   .cs-pains,.cs-chips,.cs-cases{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .cs-sim{grid-template-columns:1fr}
+  .cs-sim{grid-template-columns:minmax(0,1fr)}
   .cs-phone{max-width:420px}
   .cs-hero::before{width:72%;opacity:.3}
 }
@@ -613,6 +667,7 @@ body[data-case="dental"] .cs-hero::before{background-image:url("case-dental.jpg"
   .section{padding:76px 0}
   .section--tight{padding:60px 0}
   .section-heading h2{font-size:clamp(2.2rem,10vw,3.3rem)}
+  .faq-grid{grid-template-columns:minmax(0,1fr)}
   .hero{padding:132px 0 64px}
   .hero h1{font-size:clamp(3.1rem,14vw,5rem);letter-spacing:-.07em}
   .hero h1 .serif{font-size:.9em}
@@ -639,7 +694,7 @@ body[data-case="dental"] .cs-hero::before{background-image:url("case-dental.jpg"
   .metric-cell,.metric-cell:first-child{padding:26px 16px}
   .metric-cell:nth-child(odd){padding-left:0}
   .about-story,.principles,.service-card,.now-card,.case-content{padding:26px}
-  .service-grid,.case-grid,.now-grid,.cs-pains,.cs-chips,.cs-cases{grid-template-columns:1fr}
+  .service-grid,.case-grid,.now-grid,.cs-pains,.cs-chips,.cs-cases{grid-template-columns:minmax(0,1fr)}
   .service-card:last-child,.case-card:last-child,.now-card:last-child{grid-column:auto}
   .service-card{min-height:auto}
   .service-card h3{margin-top:28px}
@@ -652,6 +707,7 @@ body[data-case="dental"] .cs-hero::before{background-image:url("case-dental.jpg"
   .contact-panel{border-radius:24px}
   .contact-inner{padding:34px 24px 40px}
   .contact-title{font-size:clamp(2.5rem,12vw,4rem)}
+  .contact-panel .btn-accent,.follow-card .btn-accent{display:flex;width:100%;max-width:100%;white-space:normal;line-height:1.35;text-align:center}
   .follow-grid{grid-template-columns:1fr}
   .footer-top{padding:52px 0 40px}
   .footer-links{grid-template-columns:1fr 1fr}
@@ -663,12 +719,16 @@ body[data-case="dental"] .cs-hero::before{background-image:url("case-dental.jpg"
   .cs-hero::after{display:none}
   .cs-hero h1{font-size:clamp(2.7rem,11vw,4.2rem);max-width:16ch}
   .cs-sec{padding:58px 0}
-  .cs-bill-row,.cs-day-body,.cs-how{grid-template-columns:1fr}
+  .cs-bill-row,.cs-day-body,.cs-how{grid-template-columns:minmax(0,1fr)}
   .cs-bill-row{gap:10px}
   .cs-day-body{gap:12px;padding:24px}
   .cs-results th,.cs-results td{padding:13px 12px;font-size:.8rem}
   .cs-results td.after{white-space:normal}
   .cs-flow-wrap{padding:20px 14px 14px}
+  .cs-flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;overflow:visible;padding:6px 0 14px}
+  .cs-node{flex:none;width:100%;min-width:0;padding:14px 10px}
+  .cs-node::after{display:none}
+  .cs-node .n-sub{overflow-wrap:anywhere}
   .cs-casecard::before{height:180px}
   .related-grid{grid-template-columns:1fr}
   .related-card{min-height:230px}
@@ -690,6 +750,7 @@ body[data-case="dental"] .cs-hero::before{background-image:url("case-dental.jpg"
   .case-media,.case-card:last-child .case-media{height:210px}
   .footer-links{grid-template-columns:1fr}
   .cs-meta span{font-size:.66rem}
+  .cs-flow{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
