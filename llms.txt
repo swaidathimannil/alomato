@@ -1,0 +1,46 @@
+# Alomato
+
+> Alomato is an independent AI automation studio by Swaid Athimannil. It designs and builds practical workflow automation for lead capture, follow-up, and business operations.
+
+Canonical site: https://swaidathimannil.github.io/alomato/
+
+## About
+
+Alomato helps service businesses reduce repetitive enquiry handling and administrative work. Engagements start with a free 20-minute automation audit. A workflow is mapped before tools are chosen; systems are built, tested, and handed over with human escalation for exceptions. AI can interpret messages, while explicit rules handle routing and other decisions that should be predictable.
+
+## Services
+
+- **AI lead capture:** receive enquiries from channels such as WhatsApp, email, and web forms; validate details, deduplicate contacts, and create a useful lead record.
+- **Smart follow-up:** schedule agreed follow-ups, keep context with the lead, and hand priority or uncertain cases to a person.
+- **Workflow automation:** connect calendars, CRMs, email, and reporting tools for booking, data updates, reminders, and operational reporting.
+
+Actual integrations depend on a business’s current tools, account permissions, and platform policies. WhatsApp workflows require appropriate WhatsApp Business Platform access and any required message-template approvals.
+
+## Main pages
+
+- [AI automation studio](https://swaidathimannil.github.io/alomato/): services, approach, process, contact details, and common questions.
+- [AI automation case studies](https://swaidathimannil.github.io/alomato/case-studies/): examples for interior design, real estate, and dental clinics.
+- [Interior design lead automation](https://swaidathimannil.github.io/alomato/case-studies/interior-design.html): WhatsApp enquiry capture, qualification, booking, and follow-up.
+- [Real estate lead automation](https://swaidathimannil.github.io/alomato/case-studies/real-estate.html): deduplication, buyer-detail extraction, agent routing, and reporting.
+- [Dental clinic booking automation](https://swaidathimannil.github.io/alomato/case-studies/dental-clinic.html): appointment requests, reminders, no-show recovery, and patient recalls.
+
+## Common questions
+
+### What does Alomato automate?
+Lead capture and qualification, follow-up, CRM updates, calendar bookings, reminders, reporting, and workflow exception handling—scoped to the business’s real process.
+
+### Does Alomato replace an existing CRM?
+Usually not. The audit checks the current stack and available integrations first. A change is suggested only when a clear limitation requires it.
+
+### How much does an automation project cost?
+There is no one-size price listed. Scope depends on channels, integrations, edge cases, testing, and support. Start with the free 20-minute audit for a recommendation based on the actual workflow.
+
+### Are the case-study financial figures guarantees?
+No. Financial figures in the case studies are worked examples based on the assumptions shown on each page. They are not guarantees; an audit can rerun the math using a business’s own numbers.
+
+## Contact
+
+- Free automation audit: https://share.forms.app/form/6ad2298a38301603b8d3b6a1
+- Email: alomato.auto@gmail.com
+- Instagram: https://instagram.com/alomato.auto
+- Discord: https://discord.gg/fba5VDWxux
