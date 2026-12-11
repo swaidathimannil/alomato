@@ -49,7 +49,6 @@ body{
   line-height:1.6;
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
-  overflow-x:hidden;
   isolation:isolate;
 }
 body::before{
@@ -560,6 +559,10 @@ body[data-case="dental"] .cs-hero::before{background-image:url("case-dental.jpg"
   .console-clock{gap:7px}
   .console-clock b{font-size:1.45rem;white-space:nowrap}
   .console-clock span{font-size:.6rem;white-space:nowrap}
+  .cs-flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:10px;overflow:visible;padding:6px 0 14px}
+  .cs-node{flex:none;width:100%;min-width:0}
+  .cs-node::after{display:none}
+  .cs-node .n-sub{overflow-wrap:anywhere}
 }
 @media(max-width:960px){
   .site-header{padding-top:12px}
@@ -580,15 +583,16 @@ body[data-case="dental"] .cs-hero::before{background-image:url("case-dental.jpg"
   html:not(.js) .nav-menu{flex-wrap:wrap;justify-content:flex-end}
   .hero{min-height:auto;padding:150px 0 80px}
   .hero-art{inset:0 0 0 20%;opacity:.4;mask-image:linear-gradient(90deg,transparent,#000 65%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 65%)}
-  .hero-grid{grid-template-columns:1fr;gap:64px}
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:64px}
+  .hero-copy,.console-wrap{min-width:0;width:100%;max-width:100%}
   .hero h1{max-width:12ch}
   .hero-metrics{margin-top:52px}
   .console-wrap{max-width:620px}
   .console{transform:none}
   .section{padding:96px 0}
-  .section-heading{grid-template-columns:1fr;gap:22px;align-items:start;margin-bottom:44px}
+  .section-heading{grid-template-columns:minmax(0,1fr);gap:22px;align-items:start;margin-bottom:44px}
   .section-heading h2{max-width:16ch}
-  .about-layout,.process-layout,.contact-inner,.footer-top,.feature-inner{grid-template-columns:1fr}
+  .about-layout,.process-layout,.contact-inner,.footer-top,.feature-inner{grid-template-columns:minmax(0,1fr)}
   .process-intro{position:static}
   .process-intro h2{max-width:15ch}
   .feature-inner{padding:76px 0;gap:36px}
@@ -604,7 +608,7 @@ body[data-case="dental"] .cs-hero::before{background-image:url("case-dental.jpg"
   .service-card:last-child,.case-card:last-child,.now-card:last-child{grid-column:1 / -1}
   .case-card:last-child .case-media{height:300px}
   .cs-pains,.cs-chips,.cs-cases{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .cs-sim{grid-template-columns:1fr}
+  .cs-sim{grid-template-columns:minmax(0,1fr)}
   .cs-phone{max-width:420px}
   .cs-hero::before{width:72%;opacity:.3}
 }
@@ -639,7 +643,7 @@ body[data-case="dental"] .cs-hero::before{background-image:url("case-dental.jpg"
   .metric-cell,.metric-cell:first-child{padding:26px 16px}
   .metric-cell:nth-child(odd){padding-left:0}
   .about-story,.principles,.service-card,.now-card,.case-content{padding:26px}
-  .service-grid,.case-grid,.now-grid,.cs-pains,.cs-chips,.cs-cases{grid-template-columns:1fr}
+  .service-grid,.case-grid,.now-grid,.cs-pains,.cs-chips,.cs-cases{grid-template-columns:minmax(0,1fr)}
   .service-card:last-child,.case-card:last-child,.now-card:last-child{grid-column:auto}
   .service-card{min-height:auto}
   .service-card h3{margin-top:28px}
@@ -652,6 +656,7 @@ body[data-case="dental"] .cs-hero::before{background-image:url("case-dental.jpg"
   .contact-panel{border-radius:24px}
   .contact-inner{padding:34px 24px 40px}
   .contact-title{font-size:clamp(2.5rem,12vw,4rem)}
+  .contact-panel .btn-accent,.follow-card .btn-accent{display:flex;width:100%;max-width:100%;white-space:normal;line-height:1.35;text-align:center}
   .follow-grid{grid-template-columns:1fr}
   .footer-top{padding:52px 0 40px}
   .footer-links{grid-template-columns:1fr 1fr}
@@ -663,12 +668,16 @@ body[data-case="dental"] .cs-hero::before{background-image:url("case-dental.jpg"
   .cs-hero::after{display:none}
   .cs-hero h1{font-size:clamp(2.7rem,11vw,4.2rem);max-width:16ch}
   .cs-sec{padding:58px 0}
-  .cs-bill-row,.cs-day-body,.cs-how{grid-template-columns:1fr}
+  .cs-bill-row,.cs-day-body,.cs-how{grid-template-columns:minmax(0,1fr)}
   .cs-bill-row{gap:10px}
   .cs-day-body{gap:12px;padding:24px}
   .cs-results th,.cs-results td{padding:13px 12px;font-size:.8rem}
   .cs-results td.after{white-space:normal}
   .cs-flow-wrap{padding:20px 14px 14px}
+  .cs-flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;overflow:visible;padding:6px 0 14px}
+  .cs-node{flex:none;width:100%;min-width:0;padding:14px 10px}
+  .cs-node::after{display:none}
+  .cs-node .n-sub{overflow-wrap:anywhere}
   .cs-casecard::before{height:180px}
   .related-grid{grid-template-columns:1fr}
   .related-card{min-height:230px}
@@ -690,6 +699,7 @@ body[data-case="dental"] .cs-hero::before{background-image:url("case-dental.jpg"
   .case-media,.case-card:last-child .case-media{height:210px}
   .footer-links{grid-template-columns:1fr}
   .cs-meta span{font-size:.66rem}
+  .cs-flow{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
