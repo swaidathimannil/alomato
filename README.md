@@ -17,7 +17,8 @@ Then open `http://localhost:4173/`. There is no build step; all assets and links
 - `assets/site.css` — one shared design system for every page
 - `assets/site.js` — shared progressive enhancements: navigation, scroll state, reveals, pointer light, and the hero demo
 - `assets/fonts/` — self-hosted Plus Jakarta Sans, licensed under the SIL Open Font License (`OFL.txt`)
-- `assets/*.jpg` — bespoke editorial imagery used in the hero, case cards, and case-study pages
+- `assets/*.jpg` — optimized JPEG fallbacks and social-preview images
+- `assets/*.webp` — responsive high-resolution image variants; CSS backgrounds select DPR-aware sizes, while case cards use width-based `srcset` candidates
 
 ## Search and answer-engine discovery
 
