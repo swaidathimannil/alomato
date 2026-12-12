@@ -1009,3 +1009,27 @@ body[data-case="dental"] .cs-hero::before{background-image:var(--asset-dental-he
   .sa-console-foot{flex-direction:column;align-items:flex-start;gap:6px}
   .sa-console-foot-ticks{flex-wrap:wrap;gap:10px}
 }
+
+/* ---------------- Study Abroad case study ---------------- */
+:root{--asset-study-abroad:url("og-study-abroad.jpg")}
+body[data-case="study-abroad"] .cs-hero::before{background-image:var(--asset-study-abroad);background-position:center 42%;opacity:.34}
+.cs-illust{display:inline-flex;align-items:center;gap:9px;width:fit-content;margin-top:22px;padding:8px 15px;border:1px dashed rgba(216,163,97,.42);border-radius:999px;color:var(--gold-soft);font-size:.6rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;line-height:1.5}
+.cs-illust i{font-style:normal;color:var(--gold)}
+.related-study-abroad::before{background-image:var(--asset-study-abroad);background-position:center 40%}
+.related-case-index::before{background-image:var(--asset-hero-case);background-position:center 46%}
+.cs-cases .cs-casecard:nth-child(4)::before{background-image:var(--asset-study-abroad);background-position:center 40%}
+@media(min-width:1130px){
+  .case-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .cs-cases{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(min-width:961px) and (max-width:1129px){
+  .case-card:last-child{grid-column:span 2}
+}
+@media(max-width:960px){
+  .case-card:last-child{grid-column:auto}
+  .case-card:last-child .case-media{height:220px}
+}
+
+/* Landing-page final CTA — stacked home links */
+.follow-links{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.follow-links .cs-home{margin-top:0}
