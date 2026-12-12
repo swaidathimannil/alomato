@@ -23,6 +23,11 @@ Actual integrations depend on a business’s current tools, account permissions,
 - [Interior design lead automation](https://swaidathimannil.github.io/alomato/case-studies/interior-design.html): WhatsApp enquiry capture, qualification, booking, and follow-up.
 - [Real estate lead automation](https://swaidathimannil.github.io/alomato/case-studies/real-estate.html): deduplication, buyer-detail extraction, agent routing, and reporting.
 - [Dental clinic booking automation](https://swaidathimannil.github.io/alomato/case-studies/dental-clinic.html): appointment requests, reminders, no-show recovery, and patient recalls.
+- [Study abroad consultancy automation](https://swaidathimannil.github.io/alomato/study-abroad/): enquiry management for study-abroad consultancies — WhatsApp, Instagram and website enquiries, AI-assisted initial responses, student qualification, counsellor dashboard, and follow-up tracking. A solution being developed and available for consultation; WhatsApp and Instagram integrations depend on platform access and approvals.
+
+## Study-abroad consultancy automation
+
+Alomato is developing a specialised enquiry-management system for study-abroad consultancies. The target flow: capture enquiries from WhatsApp, Instagram and website forms; handle initial interactions with an approved-knowledge chatbot; collect student requirements; qualify and organise the enquiry with readable rules; assign it to a counsellor; and track follow-ups. The chatbot supports counsellors and does not replace them — manual handoff is built in. The dashboard preview is illustrative; it is not a live product, and WhatsApp/Instagram integrations are not promised to be live until they are built and tested.
 
 ## Common questions
 
